@@ -1066,6 +1066,8 @@ namespace JobApplicationTracker
             JobService jobService = new JobService(jobs, companies, Recruiters, applications);
             ApplicationService applicationService = new ApplicationService(applications, candidateService, jobService, companyService);
             applicationService.ApplicationSubmitted += infoapplication;
+            applicationService.ApplicationSubmitted += (o , app) => { Console.WriteLine($"your application id : {app.application.Id}"); };
+          
             applicationService.ApplicationStatusChanged += changestatus;
             jobService.Add(j1);
             jobService.Add(j2);
@@ -1172,8 +1174,7 @@ namespace JobApplicationTracker
 
         public static EventHandler<ApplicationSubmittedEventAegs> infoapplication = (o, app) =>
              {
-                 Console.WriteLine($"{app.candidate.FullName} you applayed on {app.job.Title} Job whith Salary {app.job.Salary} " +
-                     $"\n your application id : {app.application.Id}");
+                 Console.WriteLine($"{app.candidate.FullName} you applayed on {app.job.Title} Job whith Salary {app.job.Salary} ");
              };
         public static EventHandler<ApplicationStatusChangedEventArgs> changestatus = (o, app) =>
         {

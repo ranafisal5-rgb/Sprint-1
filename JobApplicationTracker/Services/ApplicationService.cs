@@ -1,11 +1,13 @@
 ﻿using JobApplicationTracker.Data;
 using JobApplicationTracker.EventArgsClasses;
 using JobApplicationTracker.Models;
+using JobApplicationTracker.Practice;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace JobApplicationTracker.Services
 {
@@ -53,8 +55,25 @@ namespace JobApplicationTracker.Services
                 Application app = new Application() { Id = index++, CandidateId = idcand, JobId = idjob, Status = Application_Status.Submitted, AppliedDate = DateTime.Now };
                 Applicationlist.Add(app);
                 jobcand.Add((idjob, idcand));
-               ApplicationSubmitted?.Invoke(this, new ApplicationSubmittedEventAegs(app, j, can));
-                return "Application submitted successfully";
+            //ApplicationSubmitted?.Invoke(this, new ApplicationSubmittedEventAegs(app, j, can));
+            if (ApplicationSubmitted != null)
+            {
+                foreach (Delegate d in ApplicationSubmitted.GetInvocationList())
+                {
+                    EventHandler<ApplicationSubmittedEventAegs> handler = (EventHandler<ApplicationSubmittedEventAegs>)d;
+
+                    try
+                    {
+                        handler(this, new ApplicationSubmittedEventAegs(app, j, can));
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+                }
+            }
+
+            return "Application submitted successfully";
             
 
 
