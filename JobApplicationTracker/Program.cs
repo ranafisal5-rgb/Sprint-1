@@ -520,10 +520,16 @@ namespace JobApplicationTracker
                 case "3":
                         {
                             Console.WriteLine("Enter Job ID:");
-                            int id;
-                            while (!int.TryParse(Console.ReadLine(), out id) || id <= 0)
+                            int jobid;
+                            while (!int.TryParse(Console.ReadLine(), out jobid) || jobid <= 0)
                                 Console.WriteLine("Invalid ID. Please enter a valid number:");
-                            Console.WriteLine((jobservice.remove(id) ? "Remove Successfully " : "Invaild Id , Job not found or you try remove job in application !"));
+
+                            int recid;
+                            while (!int.TryParse(Console.ReadLine(), out recid) || recid <= 0)
+                                Console.WriteLine("Invalid ID. Please enter a valid number:");
+
+                            Console.WriteLine(jobservice.remove(jobid , recid));
+                          
                             printjob(jobservice);
                         }
                     break;

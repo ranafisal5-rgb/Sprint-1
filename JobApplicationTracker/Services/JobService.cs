@@ -27,17 +27,22 @@ namespace JobApplicationTracker.Services
             {
                 return "Id must be uniqe";
             }
-            else if (companiylist.GetById(j.CompanyId) == null)
+             if (companiylist.GetById(j.CompanyId) == null)
             {
                 return "Company Id Not Found";
             }
-            else if (recruiterlist.GetById(j.RecruiterId) == null)
+            Recruiter? rec = recruiterlist.GetById(j.RecruiterId);
+             if ( rec == null)
             {
                 return "Recruiter Id Not Found";
             }
-            else if (companiylist.GetById(j.CompanyId).Status != Company_Status.Approved)
+             if (companiylist.GetById(j.CompanyId).Status != Company_Status.Approved)
             {
                 return "Pending / Rejected company cannot add jobs.";
+            }
+             if (j.CompanyId != rec.CompanyId  )
+            {
+                return "CompanyId Not Match With Recruiter Company ID";
             }
             else
             {
@@ -61,13 +66,19 @@ namespace JobApplicationTracker.Services
             {
                 return "Company Id Not Found";
             }
-            if (recruiterlist.GetById(jb.RecruiterId) == null)
+            Recruiter? rec = recruiterlist.GetById(jb.RecruiterId);
+
+            if (rec == null)
             {
                 return "Recruiter Id Not Found";
             }
             if (c.Status != Company_Status.Approved)
             {
                 return "Pending / Rejected company cannot add jobs.";
+            }
+            if (jb.CompanyId != rec.CompanyId)
+            {
+                return "CompanyId Not Match With Recruiter Company ID";
             }
 
             j.Title = jb.Title;
@@ -81,18 +92,30 @@ namespace JobApplicationTracker.Services
         }
 
 
-        public bool remove(int id)
+        public string remove(int jobid , int recid )
         {
-            Job? x = joblist.GetById(id);
-            if (x != null)
+            Job? x = joblist.GetById(jobid);
+            Recruiter? rec = recruiterlist.GetById(recid);
+            if(x == null)
             {
-              if(!jobfoundinapplication(id))
-                { joblist.Remove(x);
-                jobbyId.Remove(x.Id);
-                return true; }
-
+                return "job Id Not Found!";
             }
-             return false;
+            if(rec == null)
+            {
+                return "recruiter Id NotFounf !";
+            }
+            if (x.CompanyId != rec.CompanyId)
+            {
+                return "CompanyId To Job Not Match With Recruiter Company ID\nCant Remove Job Not In Your Company";
+            }
+            if (jobfoundinapplication(jobid))
+            {
+                return "Job in Application Can Not Remove";
+            }
+              joblist.Remove(x);
+               jobbyId.Remove(x.Id);
+            return "job removed Successfully";
+          
         }
 
         public bool jobfoundinapplication(int jobid)
