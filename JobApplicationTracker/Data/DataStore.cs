@@ -4,12 +4,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace JobApplicationTracker.Data
 {
-    public class DataStore<T> : IEnumerable<T> where T : class ,  IEntity 
+    public class DataStore<T> : IEnumerable<T> where T : class, IEntity
     {
         List<T> items = [];
         public IEnumerator<T> GetEnumerator() { return items.GetEnumerator(); }
@@ -19,12 +20,12 @@ namespace JobApplicationTracker.Data
         }
 
 
-        public void Add (T item)
+        public void Add(T item)
         {
             items.Add(item);
         }
 
-        public bool Update (T  olditem , T newitem)
+        public bool Update(T olditem, T newitem)
         {
             int index = items.IndexOf(olditem);
             if (index != -1)
@@ -36,12 +37,22 @@ namespace JobApplicationTracker.Data
                 return false;
         }
 
-        public void Remove (T item)
+        public void Remove(T item)
         {
             items.Remove(item);
         }
 
-        public List<T> GetAll => items.ToList();
+        public List<T> GetAll() { 
+            
+            List<T> list = [];
+            foreach(var i in items)
+            {
+                list.Add(i);
+            }
+
+               return list;
+            
+            }
 
         public T? GetById(int id)
         {

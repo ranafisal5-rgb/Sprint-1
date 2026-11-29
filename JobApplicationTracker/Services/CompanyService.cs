@@ -60,7 +60,7 @@ namespace JobApplicationTracker.Services
             return retrn;
         }
 
-        public List<Company> GetAll() { return companylist.GetAll; }
+        public List<Company> GetAll() { return companylist.GetAll(); }
 
         public Company? GetById(int id)
         {

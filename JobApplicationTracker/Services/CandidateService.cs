@@ -64,7 +64,7 @@ namespace JobApplicationTracker.Services
 
         }
 
-        public List<Candidate> GetAll() { return candidatelist.GetAll; }
+        public List<Candidate> GetAll() { return candidatelist.GetAll(); }
 
         public Candidate? GetById(int id)
         {

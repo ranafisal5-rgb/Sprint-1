@@ -95,7 +95,7 @@ namespace JobApplicationTracker.Services
                 return false;
             }
         }
-        public List<Application> GetAll() { return Applicationlist.GetAll; }
+        public List<Application> GetAll() { return Applicationlist.GetAll(); }
 
         public event EventHandler<ApplicationStatusChangedEventArgs> ApplicationStatusChanged;
         public bool Chang_Status(int id, Application_Status status)

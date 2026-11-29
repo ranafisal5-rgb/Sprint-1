@@ -72,7 +72,7 @@ namespace JobApplicationTracker.Services
 
 
 
-        public List<Recruiter> GetAll() { return Recruiterlist.GetAll; }
+        public List<Recruiter> GetAll() { return Recruiterlist.GetAll(); }
 
         public void display()
         {

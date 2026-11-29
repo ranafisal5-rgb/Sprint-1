@@ -129,7 +129,7 @@ namespace JobApplicationTracker.Services
         }
 
 
-        public List<Job> GetAll() { return joblist.GetAll; }
+        public List<Job> GetAll() { return joblist.GetAll(); }
 
         public Job? job_by_Id(int id)
         {
