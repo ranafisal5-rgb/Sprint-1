@@ -888,10 +888,11 @@ namespace JobApplicationTracker
 
             DataStore<Company> companies = new DataStore<Company>();
             CompanyService companyService = new CompanyService(companies);
-            companyService.CompanyApproved += infocompany ;
             companyService.Add(TechNova);
             companyService.Add(CloudNine);
             companyService.Add(DevSphere);
+            companyService.CompanyApproved += infocompany;
+          //  companyService.CompanyApproved -= infocompany;
 
 
             /////////////////
@@ -1076,7 +1077,7 @@ namespace JobApplicationTracker
 
 
             // applicationService.ApplicationSubmitted -= infoapplication;
-            applicationService.ApplicationSubmitted -= handler;
+            //applicationService.ApplicationSubmitted -= handler;
 
             applicationService.ApplicationStatusChanged += changestatus;
             //applicationService.ApplicationStatusChanged -= changestatus;
