@@ -11,11 +11,13 @@ namespace JobApplicationTracker.Services
     public class CandidateService
     {
         private DataStore<Candidate> candidatelist;
-        private HashSet<string> emails = [];
+        private HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public CandidateService(DataStore<Candidate> c) { candidatelist = c; }
 
         public string Add(Candidate com)
         {
+            com.Email = com.Email.Trim();
+
             if (candidatelist.GetById(com.Id) != null)
             {
                 return "Id must be uniqe";
@@ -48,19 +50,26 @@ namespace JobApplicationTracker.Services
         }
         public string Update(int id, Candidate can)
         {
+            can.Email = can.Email.Trim();
+
             Candidate? c = candidatelist.GetById(id);
             if (c == null)
             {
                 return "Invaild Id , Candidate not found !";
             }
-            else if (c.Email != can.Email && emails.Contains(can.Email))
+            if (id != can.Id)
+            {
+                return "Candidate ID cannot be changed";
+            }
+             if (c.Email != can.Email && emails.Contains(can.Email))
             {
                 return "Email must be uniqe";
             }
+
             emails.Remove(c.Email);
             emails.Add(can.Email);
             candidatelist.Update(c , can);
-            return "remore Successfully";
+            return "Update Successfully";
 
         }
 

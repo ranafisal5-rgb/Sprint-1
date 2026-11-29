@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace JobApplicationTracker.Practice
 {
-    internal class Class1
+    public class Delegates
     {
+
     }
 }
