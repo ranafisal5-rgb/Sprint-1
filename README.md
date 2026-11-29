@@ -1,6 +1,6 @@
 # Job Application Tracker
 
-## Project Description
+# Project Description
 
 A C# Console Application that manages companies, recruiters, job vacancies, candidates, and job applications using in-memory data storage.
 
