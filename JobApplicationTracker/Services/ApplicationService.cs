@@ -47,14 +47,14 @@ namespace JobApplicationTracker.Services
             {
                 return "Company is not approved or not found";
             }
-            if (jobcand.Contains((idjob,idcand)))
+            if (!jobcand.Add((idjob,idcand)))
             {
+                
                 return "Candidate already applied";
             }
          
                 Application app = new Application() { Id = index++, CandidateId = idcand, JobId = idjob, Status = Application_Status.Submitted, AppliedDate = DateTime.Now };
                 Applicationlist.Add(app);
-                jobcand.Add((idjob, idcand));
             //ApplicationSubmitted?.Invoke(this, new ApplicationSubmittedEventAegs(app, j, can));
             if (ApplicationSubmitted != null)
             {
@@ -107,7 +107,23 @@ namespace JobApplicationTracker.Services
             {
                 Application_Status oldStatus = app.Status;
                 app.Status = status;
-                ApplicationStatusChanged?.Invoke(this , new ApplicationStatusChangedEventArgs(oldStatus , status));
+              //  ApplicationStatusChanged?.Invoke(this , new ApplicationStatusChangedEventArgs(oldStatus , status));
+              if(ApplicationStatusChanged != null)
+                {
+                    foreach(Delegate d in ApplicationStatusChanged.GetInvocationList())
+                    {
+                        EventHandler<ApplicationStatusChangedEventArgs> handler = (EventHandler<ApplicationStatusChangedEventArgs>)d;
+                        try
+                        {
+                            handler(this, new ApplicationStatusChangedEventArgs(oldStatus, status));
+                        }
+                        catch(Exception e)
+                        {
+                            Console.WriteLine(e.Message);
+
+                        }
+                    }
+                }
                 return true;
             }
             else

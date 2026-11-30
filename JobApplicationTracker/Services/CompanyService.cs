@@ -80,7 +80,26 @@ namespace JobApplicationTracker.Services
                 c.Status = status;
                 if(oldStatus != Company_Status.Approved && status == Company_Status.Approved)
                 {
-                    CompanyApproved?.Invoke(this, new CompanyApprovedEventArgs(c));
+                  //  CompanyApproved?.Invoke(this, new CompanyApprovedEventArgs(c));
+                    if(CompanyApproved != null)
+                    {
+                        foreach (Delegate d in CompanyApproved.GetInvocationList())
+                        {
+                            EventHandler<CompanyApprovedEventArgs> handller = (EventHandler<CompanyApprovedEventArgs>)d;
+                            try
+                            {
+                                handller(this, new CompanyApprovedEventArgs(c));
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e.Message);
+
+                            }
+
+                        }
+
+                    }
+                    
                 }
                 return true;
             }

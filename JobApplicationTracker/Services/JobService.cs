@@ -165,28 +165,19 @@ namespace JobApplicationTracker.Services
         public List<Job> SortBySalary(bool type) // asc => true - des => false
         {
             List<Job> res = [] ;
-            foreach (var item in joblist)
-            {
-                res.Add(item);
-            }
             if (type)
-            res.Sort((a,b)=> a.Salary.CompareTo(b.Salary));
+            return joblist.Sort((a,b)=> a.Salary.CompareTo(b.Salary));
             else
-            res.Sort((a, b) => b.Salary.CompareTo(a.Salary));
+            return joblist.Sort((a, b) => b.Salary.CompareTo(a.Salary));
 
-            return res;
         }
 
         public List<Job> SortByTitle()
         {
             List<Job> res = [];
-            foreach (var item in joblist)
-            {
-                res.Add(item);
-            }
-            res.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
+
+           return joblist.Sort((a, b) => string.Compare(a.Title, b.Title, StringComparison.OrdinalIgnoreCase));
            
-            return res;
         }
 
 
